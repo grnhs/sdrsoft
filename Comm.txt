@@ -10,3 +10,6 @@ uhd,type=b200,fw=/home/as/Desktop/sdrsoft-main/usrp_b200_fw.hex,fpga=/home/as/De
 
 chmod +x Gqrx-2.17.7-x86_64.AppImage
 ./Gqrx-2.17.7-x86_64.AppImage
+
+
+https://github.com/analogdevicesinc/iio-oscilloscope/releases/download/v0.17-master/osc-appimage.zip
