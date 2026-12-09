@@ -6,3 +6,7 @@ sudo apt install gqrx-sdr
 UHD_IMAGES_DIR="$HOME/Desktop/sdrsoft-main" gqrx
 
 uhd,type=b200,fw=/home/as/Desktop/sdrsoft-main/usrp_b200_fw.hex,fpga=/home/as/Desktop/sdrsoft-main/usrp_b210_fpga.bin
+
+
+chmod +x Gqrx-2.17.7-x86_64.AppImage
+./Gqrx-2.17.7-x86_64.AppImage
