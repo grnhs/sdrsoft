@@ -1,2 +1,8 @@
 echo 'SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2500", ATTR{idProduct}=="002[0-3]", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/60-libresdr.rules
 sudo udevadm control --reload-rules
+
+
+sudo apt install gqrx-sdr
+UHD_IMAGES_DIR="$HOME/Desktop/sdrsoft-main" gqrx
+
+uhd,type=b200,fw=/home/as/Desktop/sdrsoft-main/usrp_b200_fw.hex,fpga=/home/as/Desktop/sdrsoft-main/usrp_b210_fpga.bin
