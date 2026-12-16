@@ -16,3 +16,8 @@ https://github.com/analogdevicesinc/iio-oscilloscope/releases/download/v0.17-mas
 
 
 grep -E 'b2xx_b200mini_fpga_default|b2xx_common_fw_default' /usr/bin/uhd_images_downloader
+
+
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2cf0", ATTR{idProduct}=="5246", OWNER="as", MODE="0660"' | sudo tee /etc/udev/rules.d/99-bladerf-local.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger
