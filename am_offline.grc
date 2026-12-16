@@ -1,0 +1,209 @@
+options:
+  parameters:
+    id: am_offline
+    title: am_offline
+    generate_options: no_gui
+    output_language: python
+    run: 'True'
+    run_options: run
+  states:
+    coordinate:
+    - 16
+    - 16
+    rotation: 0
+    state: enabled
+blocks:
+- name: amplitude
+  id: variable
+  parameters:
+    value: '0.2'
+  states:
+    coordinate:
+    - 525
+    - 16
+    rotation: 0
+    state: enabled
+- name: bw_hz
+  id: variable
+  parameters:
+    value: '6000'
+  states:
+    coordinate:
+    - 810
+    - 16
+    rotation: 0
+    state: enabled
+- name: wav_input
+  id: blocks_wavfile_source
+  parameters:
+    file: '''reference.wav'''
+    repeat: 'False'
+    nchan: '1'
+  states:
+    coordinate:
+    - 16
+    - 224
+    rotation: 0
+    state: enabled
+- name: tx_lpf
+  id: low_pass_filter
+  parameters:
+    type: fir_filter_fff
+    cutoff_freq: bw_hz/2
+    width: max(32, bw_hz/10)
+    samp_rate: '48000'
+  states:
+    coordinate:
+    - 228
+    - 200
+    rotation: 0
+    state: enabled
+- name: bias
+  id: blocks_add_const_vxx
+  parameters:
+    type: float
+    const: '1'
+  states:
+    coordinate:
+    - 536
+    - 224
+    rotation: 0
+    state: enabled
+- name: scale
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: float
+    const: 0.45*amplitude
+  states:
+    coordinate:
+    - 720
+    - 224
+    rotation: 0
+    state: enabled
+- name: tx_interp
+  id: rational_resampler_xxx
+  parameters:
+    type: fcc
+    interp: '20'
+    decim: '1'
+  states:
+    coordinate:
+    - 947
+    - 201
+    rotation: 0
+    state: enabled
+- name: rx_decim
+  id: rational_resampler_xxx
+  parameters:
+    type: ccf
+    interp: '1'
+    decim: '20'
+  states:
+    coordinate:
+    - 1150
+    - 220
+    rotation: 0
+    state: enabled
+- name: rx_lpf
+  id: low_pass_filter
+  parameters:
+    type: fir_filter_ccf
+    cutoff_freq: bw_hz/2
+    width: max(32, bw_hz/10)
+    samp_rate: '48000'
+  states:
+    coordinate:
+    - 1368
+    - 220
+    rotation: 0
+    state: enabled
+- name: envelope
+  id: blocks_complex_to_mag
+  parameters: {}
+  states:
+    coordinate:
+    - 1586
+    - 220
+    rotation: 0
+    state: enabled
+- name: remove_dc
+  id: dc_blocker_xx
+  parameters:
+    type: ff
+    length: '2048'
+  states:
+    coordinate:
+    - 1804
+    - 220
+    rotation: 0
+    state: enabled
+- name: wav_output
+  id: blocks_wavfile_sink
+  parameters:
+    file: '''offline.wav'''
+    samp_rate: '48000'
+    nchan: '1'
+    format: FORMAT_WAV
+    bits_per_sample1: FORMAT_PCM_16
+    append: 'False'
+  states:
+    coordinate:
+    - 2240
+    - 220
+    rotation: 0
+    state: enabled
+- name: level
+  id: blocks_multiply_const_vxx
+  parameters:
+    type: float
+    const: '10'
+  states:
+    coordinate:
+    - 2022
+    - 220
+    rotation: 0
+    state: enabled
+connections:
+- - wav_input
+  - '0'
+  - tx_lpf
+  - '0'
+- - tx_lpf
+  - '0'
+  - bias
+  - '0'
+- - bias
+  - '0'
+  - scale
+  - '0'
+- - scale
+  - '0'
+  - tx_interp
+  - '0'
+- - rx_decim
+  - '0'
+  - rx_lpf
+  - '0'
+- - rx_lpf
+  - '0'
+  - envelope
+  - '0'
+- - envelope
+  - '0'
+  - remove_dc
+  - '0'
+- - remove_dc
+  - '0'
+  - level
+  - '0'
+- - level
+  - '0'
+  - wav_output
+  - '0'
+- - tx_interp
+  - '0'
+  - rx_decim
+  - '0'
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
