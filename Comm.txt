@@ -13,3 +13,6 @@ chmod +x Gqrx-2.17.7-x86_64.AppImage
 
 
 https://github.com/analogdevicesinc/iio-oscilloscope/releases/download/v0.17-master/osc-appimage.zip
+
+
+grep -E 'b2xx_b200mini_fpga_default|b2xx_common_fw_default' /usr/bin/uhd_images_downloader
