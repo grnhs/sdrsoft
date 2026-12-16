@@ -1,0 +1,109 @@
+options:
+  parameters:
+    id: spectrum_bladerf
+    title: bladeRF | Спектр
+    generate_options: qt_gui
+    output_language: python
+    description: Приём I/Q. Настройка частоты в МГц, усиления в дБ.
+  states:
+    coordinate:
+    - 16
+    - 16
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2000000'
+  states:
+    coordinate:
+    - 296
+    - 16
+    rotation: 0
+    state: enabled
+- name: freq_mhz
+  id: variable_qtgui_range
+  parameters:
+    label: Частота, МГц
+    value: '600'
+    start: '300'
+    stop: '3800'
+    step: '0.001'
+    rangeType: float
+    widget: counter_slider
+    gui_hint: 0,0,1,1
+  states:
+    coordinate:
+    - 504
+    - 16
+    rotation: 0
+    state: enabled
+- name: gain_db
+  id: variable_qtgui_range
+  parameters:
+    label: VGA1, дБ
+    value: '18'
+    start: '5'
+    stop: '30'
+    step: '1'
+    rangeType: float
+    widget: counter_slider
+    gui_hint: 1,0,1,1
+  states:
+    coordinate:
+    - 792
+    - 16
+    rotation: 0
+    state: enabled
+- name: radio_rx
+  id: osmosdr_source
+  parameters:
+    args: bladerf=0
+    type: fc32
+    nchan: '1'
+    sample_rate: samp_rate
+    freq0: int(round(freq_mhz * 1e6))
+    gain_mode0: 'False'
+    gain0: '6'
+    if_gain0: gain_db
+    bb_gain0: '9'
+    bw0: '1500000'
+    sync: none
+  states:
+    coordinate:
+    - 24
+    - 272
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    type: complex
+    name: bladeRF | RX
+    fftsize: '8192'
+    wintype: window.WIN_HANN
+    fc: int(round(freq_mhz * 1e6))
+    bw: samp_rate
+    nconnections: '1'
+    update_time: '0.05'
+    average: '0.2'
+    grid: 'True'
+    legend: 'False'
+    showports: 'False'
+    ymin: '-115'
+    ymax: '5'
+    gui_hint: 2,0,1,1
+  states:
+    coordinate:
+    - 664
+    - 296
+    rotation: 0
+    state: enabled
+connections:
+- - radio_rx
+  - '0'
+  - spectrum
+  - '0'
+metadata:
+  file_format: 1

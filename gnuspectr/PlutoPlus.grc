@@ -1,0 +1,106 @@
+options:
+  parameters:
+    id: spectrum_plutoplus
+    title: Pluto+ | Спектр
+    generate_options: qt_gui
+    output_language: python
+    description: Приём I/Q. Настройка частоты в МГц, усиления в дБ.
+  states:
+    coordinate:
+    - 16
+    - 16
+    rotation: 0
+    state: enabled
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    value: '2000000'
+  states:
+    coordinate:
+    - 296
+    - 16
+    rotation: 0
+    state: enabled
+- name: freq_mhz
+  id: variable_qtgui_range
+  parameters:
+    label: Частота, МГц
+    value: '99.878'
+    start: '70'
+    stop: '6000'
+    step: '0.001'
+    rangeType: float
+    widget: counter_slider
+    gui_hint: 0,0,1,1
+  states:
+    coordinate:
+    - 504
+    - 16
+    rotation: 0
+    state: enabled
+- name: gain_db
+  id: variable_qtgui_range
+  parameters:
+    label: Усиление, дБ
+    value: '60'
+    start: '0'
+    stop: '70'
+    step: '1'
+    rangeType: float
+    widget: counter_slider
+    gui_hint: 1,0,1,1
+  states:
+    coordinate:
+    - 792
+    - 16
+    rotation: 0
+    state: enabled
+- name: radio_rx
+  id: iio_pluto_source
+  parameters:
+    type: fc32
+    uri: ip:192.168.2.1
+    frequency: int(round(freq_mhz * 1e6))
+    samplerate: samp_rate
+    bandwidth: samp_rate
+    gain1: '''manual'''
+    manual_gain1: gain_db
+    buffer_size: '32768'
+  states:
+    coordinate:
+    - 24
+    - 272
+    rotation: 0
+    state: enabled
+- name: spectrum
+  id: qtgui_freq_sink_x
+  parameters:
+    type: complex
+    name: Pluto+ | RX
+    fftsize: '8192'
+    wintype: window.WIN_HANN
+    fc: int(round(freq_mhz * 1e6))
+    bw: samp_rate
+    nconnections: '1'
+    update_time: '0.05'
+    average: '0.2'
+    grid: 'True'
+    legend: 'False'
+    showports: 'False'
+    ymin: '-115'
+    ymax: '5'
+    gui_hint: 2,0,1,1
+  states:
+    coordinate:
+    - 664
+    - 296
+    rotation: 0
+    state: enabled
+connections:
+- - radio_rx
+  - '0'
+  - spectrum
+  - '0'
+metadata:
+  file_format: 1
