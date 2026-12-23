@@ -21,3 +21,11 @@ grep -E 'b2xx_b200mini_fpga_default|b2xx_common_fw_default' /usr/bin/uhd_images_
 echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2cf0", ATTR{idProduct}=="5246", OWNER="as", MODE="0660"' | sudo tee /etc/udev/rules.d/99-bladerf-local.rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger
+
+export http_proxy="http://10.128.0.90:8080"
+export https_proxy="http://10.128.0.90:8080"
+export HTTP_PROXY="$http_proxy"
+export HTTPS_PROXY="$https_proxy"
+export PIP_PROXY="$http_proxy"
+
+curl -I https://pypi.org
