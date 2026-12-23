@@ -43,3 +43,5 @@ ls -l /home/as/Desktop/sdrsoft-main/usrp_b210_fpga.bin
 find /home/as -type f \( -name "usrp_b200_fw.hex" -o -name "*b210*fpga*.bin" \) 2>/dev/null
 
 uhd_usrp_probe --args="type=b200,fw=/home/as/Desktop/sdrsoft-main/usrp_b200_fw.hex,fpga=/home/as/Desktop/sdrsoft-main/usrp_b210_fpga.bin"
+
+type=b200,fw=/home/as/Desktop/sdrsoft-main/usrp_b200_fw.hex,fpga=/home/as/Desktop/sdrsoft-main/usrp_b210_fpga.bin
