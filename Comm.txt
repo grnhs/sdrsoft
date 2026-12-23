@@ -29,3 +29,6 @@ export HTTPS_PROXY="$https_proxy"
 export PIP_PROXY="$http_proxy"
 
 curl -I https://pypi.org
+
+export UHD_IMAGES_DIR=/home/as/USRP_B200mini
+find ~ -name usrp_b200_fw.hex
