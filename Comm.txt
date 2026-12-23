@@ -35,3 +35,5 @@ find ~ -name usrp_b200_fw.hex
 
 echo 'export UHD_IMAGES_DIR=/home/as/USRP_B200mini' >> ~/.bashrc
 source ~/.bashrc
+
+QT_OPENGL=software ~/.local/bin/urh
